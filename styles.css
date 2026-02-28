@@ -1,0 +1,119 @@
+:root {
+  --primary: hsl(200 70% 75%);
+  --secondary: hsl(45 100% 60%);
+  --mountain: hsl(140 30% 35%);
+  --ground: hsl(120 40% 30%);
+  --tree: hsl(30 40% 25%);
+}
+
+:root:has(body.dark) {
+  --primary: hsl(220 40% 20%);
+  --secondary: hsl(45 90% 50%);
+  --mountain: hsl(140 20% 20%);
+  --ground: hsl(120 25% 15%);
+  --tree: hsl(30 30% 15%);
+}
+
+.scene {
+  display: grid;
+  grid-template-rows: 2fr 1fr 1fr;
+  min-height: 100vh;
+}
+
+.sky {
+  background: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 5vw, 3rem);
+}
+
+.sun {
+  width: clamp(80px, 10vw, 150px);
+  aspect-ratio: 1;
+  background: var(--secondary);
+  border-radius: 50%;
+}
+
+.sky > .cloud:first-child {
+  background: white;
+}
+
+.cloud + .cloud {
+  background: #f2f2f2;
+}
+
+.cloud {
+  width: clamp(60px, 8vw, 120px);
+  height: 60px;
+  border-radius: 50px;
+}
+
+.cloud:nth-child(2) {
+  align-self: flex-start;
+}
+
+.mountains {
+  display: flex;
+}
+
+.mountain {
+  flex: 1;
+  background: var(--mountain);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.mountain ~ .mountain {
+  opacity: 0.85;
+}
+
+.ground {
+  background: var(--ground);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.trunk {
+  width: 30px;
+  height: 80px;
+  background: var(--tree);
+  border-radius: 6px;
+}
+
+.leaves {
+  width: 120px;
+  height: 120px;
+  background: hsl(120 55% 35%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.leaves::before,
+.leaves::after {
+  content: "";
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: rgba(255 255 255 / 0.06);
+}
+
+@media (max-width: 700px) {
+  .scene {
+    grid-template-rows: 1fr 1fr 1fr;
+  }
+}
+
+.sky {
+  & .sun:hover {
+    filter: brightness(1.1);
+  }
+}
