@@ -1,26 +1,40 @@
-:root {
-  --primary: hsl(200 70% 75%);
-  --secondary: hsl(45 100% 60%);
-  --mountain: hsl(140 30% 35%);
-  --ground: hsl(120 40% 30%);
-  --tree: hsl(30 40% 25%);
+/* =====================================================
+   UNA SOLA VARIABLE CONTROLA TODOS LOS COLORES
+   0 = light mode
+   1 = dark mode
+===================================================== */
+
+:root{
+  --k: 0;
+
+  --primary: hsl(200 70% calc(75% - (55% * var(--k))));
+  --secondary: hsl(45 100% calc(60% - (15% * var(--k))));
+  --mountain: hsl(140 30% calc(35% - (20% * var(--k))));
+  --ground: hsl(120 40% calc(30% - (15% * var(--k))));
+  --tree: hsl(30 40% calc(25% - (10% * var(--k))));
+  --leaf: hsl(120 55% calc(35% - (20% * var(--k))));
 }
 
-:root:has(body.dark) {
-  --primary: hsl(220 40% 20%);
-  --secondary: hsl(45 90% 50%);
-  --mountain: hsl(140 20% 20%);
-  --ground: hsl(120 25% 15%);
-  --tree: hsl(30 30% 15%);
+/* Dark mode activado con class="dark" en body */
+:root:has(body.dark){
+  --k: 1;
 }
 
-.scene {
+/* =====================================================
+   LAYOUT PRINCIPAL (GRID)
+===================================================== */
+
+.scene{
   display: grid;
   grid-template-rows: 2fr 1fr 1fr;
   min-height: 100vh;
 }
 
-.sky {
+/* =====================================================
+   SKY (FLEX)
+===================================================== */
+
+.sky{
   background: var(--primary);
   display: flex;
   justify-content: center;
@@ -28,77 +42,106 @@
   gap: clamp(1rem, 5vw, 3rem);
 }
 
-.sun {
+/* Sol */
+
+.sun{
   width: clamp(80px, 10vw, 150px);
   aspect-ratio: 1;
   background: var(--secondary);
   border-radius: 50%;
 }
 
-.sky > .cloud:first-child {
-  background: white;
-}
+/* =====================================================
+   CLOUDS
+===================================================== */
 
-.cloud + .cloud {
-  background: #f2f2f2;
-}
-
-.cloud {
+.cloud{
   width: clamp(60px, 8vw, 120px);
   height: 60px;
   border-radius: 50px;
+  background: white;
 }
 
-.cloud:nth-child(2) {
+/* Selector hijo directo */
+.sky > .cloud:first-child{
+  opacity: 1;
+}
+
+/* Selector adyacente */
+.cloud + .cloud{
+  opacity: 0.9;
+}
+
+/* Selector general */
+.cloud ~ .cloud{
+  transform: scale(0.95);
+}
+
+/* nth-child */
+.cloud:nth-child(2){
   align-self: flex-start;
 }
 
-.mountains {
+/* last-child */
+.sky > .cloud:last-child{
+  align-self: flex-end;
+}
+
+/* =====================================================
+   MOUNTAINS
+===================================================== */
+
+.mountains{
   display: flex;
 }
 
-.mountain {
+.mountain{
   flex: 1;
   background: var(--mountain);
   clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
 }
 
-.mountain ~ .mountain {
+.mountain ~ .mountain{
   opacity: 0.85;
 }
 
-.ground {
+/* =====================================================
+   GROUND
+===================================================== */
+
+.ground{
   background: var(--ground);
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tree {
+/* =====================================================
+   TREE
+===================================================== */
+
+.tree{
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.3rem;
 }
 
-.trunk {
-  width: 30px;
-  height: 80px;
-  background: var(--tree);
-  border-radius: 6px;
-}
+/* Hojas */
 
-.leaves {
+.leaves{
   width: 120px;
   height: 120px;
-  background: hsl(120 55% 35%);
+  background: var(--leaf);
   border-radius: 50%;
   display: grid;
   place-items: center;
 }
 
+/* before y after usados de forma visible */
+
 .leaves::before,
-.leaves::after {
+.leaves::after{
   content: "";
   width: 80%;
   height: 80%;
@@ -106,14 +149,39 @@
   background: rgba(255 255 255 / 0.06);
 }
 
-@media (max-width: 700px) {
-  .scene {
+/* Tronco */
+
+.trunk{
+  width: 30px;
+  height: 80px;
+  background: var(--tree);
+  border-radius: 6px;
+}
+
+/* =====================================================
+   MEDIA QUERY
+===================================================== */
+
+@media (max-width: 700px){
+  .scene{
     grid-template-rows: 1fr 1fr 1fr;
   }
 }
 
-.sky {
-  & .sun:hover {
-    filter: brightness(1.1);
+/* =====================================================
+   CSS NESTING + FALLBACK
+===================================================== */
+
+/* Fallback normal */
+.sky .sun:hover{
+  filter: brightness(1.1);
+}
+
+/* Nesting real si el navegador lo soporta */
+@supports selector(&){
+  .sky{
+    & .sun:hover{
+      filter: brightness(1.1);
+    }
   }
 }
